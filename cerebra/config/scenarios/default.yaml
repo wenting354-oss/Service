@@ -1,0 +1,7 @@
+name: default
+active_modules:
+  asr: vosk_asr
+  vl_perceptor: dummy_vision
+  policy: text_policy
+  tts: dummy_tts
+  brain: llm_brain

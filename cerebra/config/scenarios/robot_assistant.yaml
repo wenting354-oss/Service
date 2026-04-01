@@ -1,0 +1,4 @@
+name: robot_assistant
+inherits: default
+active_modules:
+  policy: text_policy

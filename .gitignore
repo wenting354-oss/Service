@@ -1,0 +1,17 @@
+.vscode
+bin/__pycache__/
+cerebra/.venv/
+cerebra/__pycache__/
+cerebra/api/__pycache__/
+cerebra/brain/__pycache__/
+cerebra/cerebellum/__pycache__/
+cerebra/config/__pycache__/
+cerebra/core/__pycache__/
+cerebra/memory/__pycache__/
+cerebra/output/__pycache__/
+cerebra/perception/__pycache__/
+cerebra/scenarios/__pycache__/
+cerebra/tests/__pycache__/
+cerebra/transport/__pycache__/
+cerebra/utils/__pycache__/
+docker
