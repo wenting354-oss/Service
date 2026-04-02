@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.cerebra.mapper.CerebraEventTraceMapper">
+
+    <resultMap type="CerebraEventTrace" id="CerebraEventTraceResult">
+        <id property="id" column="id" />
+        <result property="sessionId" column="session_id" />
+        <result property="eventType" column="event_type" />
+        <result property="payload" column="payload" />
+        <result property="latencyMs" column="latency_ms" />
+        <result property="source" column="source" />
+        <result property="createTime" column="create_time" />
+    </resultMap>
+
+    <insert id="insertEventTrace" parameterType="CerebraEventTrace" useGeneratedKeys="true" keyProperty="id">
+        insert into tc_cerebra_event_trace(session_id, event_type, payload, latency_ms, source, create_time)
+        values(#{sessionId}, #{eventType}, #{payload}, #{latencyMs}, #{source}, sysdate())
+    </insert>
+
+    <select id="selectEventTraceList" resultMap="CerebraEventTraceResult">
+        select id, session_id, event_type, payload, latency_ms, source, create_time
+        from tc_cerebra_event_trace
+        where session_id = #{sessionId}
+        order by id desc
+        limit #{limit}
+    </select>
+
+</mapper>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.cerebra.mapper.CerebraSessionMapper">
+
+    <resultMap type="CerebraSession" id="CerebraSessionResult">
+        <id property="sessionId" column="session_id" />
+        <result property="userId" column="user_id" />
+        <result property="status" column="status" />
+        <result property="connectionType" column="connection_type" />
+        <result property="connectedAt" column="connected_at" />
+        <result property="lastActiveAt" column="last_active_at" />
+        <result property="closedAt" column="closed_at" />
+    </resultMap>
+
+    <insert id="upsertSession" parameterType="CerebraSession">
+        insert into tc_cerebra_session(session_id, user_id, status, connection_type, connected_at, last_active_at)
+        values(#{sessionId}, #{userId}, #{status}, #{connectionType}, sysdate(), sysdate())
+        on duplicate key update
+            user_id = values(user_id),
+            status = values(status),
+            connection_type = values(connection_type),
+            last_active_at = sysdate(),
+            closed_at = null
+    </insert>
+
+    <update id="updateSessionStatus">
+        update tc_cerebra_session
+        set status = #{status},
+            last_active_at = sysdate(),
+            closed_at = case when #{status} = 'CLOSED' then sysdate() else closed_at end
+        where session_id = #{sessionId}
+    </update>
+
+    <select id="selectSessionList" resultMap="CerebraSessionResult">
+        select session_id, user_id, status, connection_type, connected_at, last_active_at, closed_at
+        from tc_cerebra_session
+        order by last_active_at desc
+    </select>
+
+</mapper>

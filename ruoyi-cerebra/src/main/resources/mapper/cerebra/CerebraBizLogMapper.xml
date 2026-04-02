@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.cerebra.mapper.CerebraBizLogMapper">
+
+    <resultMap type="CerebraBizLog" id="CerebraBizLogResult">
+        <id property="id" column="id" />
+        <result property="sessionId" column="session_id" />
+        <result property="userId" column="user_id" />
+        <result property="queryText" column="query_text" />
+        <result property="replyText" column="reply_text" />
+        <result property="source" column="source" />
+        <result property="createTime" column="create_time" />
+    </resultMap>
+
+    <insert id="insertCerebraBizLog" parameterType="CerebraBizLog" useGeneratedKeys="true" keyProperty="id">
+        insert into tc_cerebra_biz_log(session_id, user_id, query_text, reply_text, source, create_time)
+        values(#{sessionId}, #{userId}, #{queryText}, #{replyText}, #{source}, sysdate())
+    </insert>
+
+    <select id="selectCerebraBizLogList" parameterType="CerebraBizLog" resultMap="CerebraBizLogResult">
+        select id, session_id, user_id, query_text, reply_text, source, create_time
+        from tc_cerebra_biz_log
+        order by id desc
+    </select>
+
+</mapper>

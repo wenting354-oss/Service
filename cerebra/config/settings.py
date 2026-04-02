@@ -87,7 +87,8 @@ class Settings(BaseSettings):
     log_format: str = Field(default="text", alias="LOG_FORMAT")
 
     api_host: str = Field(default="0.0.0.0", alias="API_HOST")
-    api_port: int = Field(default=18080, alias="API_PORT")
+    api_port: int = Field(default=18081, alias="API_PORT")
+    ruoyi_cerebra_callback_url: str = Field(default="", alias="RUOYI_CEREBRA_CALLBACK_URL")
 
     webrtc_host: str = Field(default="0.0.0.0", alias="WEBRTC_HOST")
     webrtc_port: int = Field(default=8765, alias="WEBRTC_PORT")
